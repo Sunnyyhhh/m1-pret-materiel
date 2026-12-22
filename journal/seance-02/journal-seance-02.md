@@ -19,11 +19,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☐ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☐ |
-| Requêtes préparées | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☐ | ☐ |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☒ |
+| Connexion et requêtes avec PDO | ☒ | ☐ | ☐ | ☐ |
+| Requêtes préparées | ☐ | ☒ | ☐ | ☐ |
+| Traitement d'un formulaire POST | ☐ | ☐ | ☒ | ☐ |
+| Échappement et failles XSS | ☐ | ☐ | ☐ | ☒ |
 
 ---
 
@@ -154,27 +154,32 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 **1. Différence entre GET et POST, avec un usage de chacun dans l'application**
 
-> 
+> GET envoie les donnees dans l'adresse de la page, on peut les voir. Je l'utilise pour la recherche dans la liste (`liste.php?q=...`)
+POST envoie les donnees dans la requete, elles ne sont pas dans l'adresse Je l'utilise pour enregistrer un pret
 
 **2. Pourquoi une requête préparée plutôt qu'une concaténation ?**
 
-> 
+> Avec une concatenation, quelqu'un peut taper du SQL dans un champ et changer la requete (injection SQL). Avec une requete preparee,
+la valeur est envoyee a part, donc elle reste une simple valeur
 
 **3. Rôle de `htmlspecialchars`, et faille évitée**
 
-> 
+> Elle transforme les caracteres speciaux comme `<` et `>` pour qu'ils s'affichent comme du texte. Ca evite la faille XSS,
+quand quelqu'un met un `<script>` dans un champ et que le navigateur l'execute
 
 **4. Pourquoi rediriger après un POST réussi ?**
 
-> 
+> Sans redirection, si on actualise la page avec F5, le formulaire peut etre envoye une deuxieme fois. Avec la redirection,
+F5 recharge juste la page affichee
 
 **5. Différence entre `include` et `require`**
 
-> 
+> Si le fichier n'existe pas, `include` affiche un avertissement et la page continue. `require` provoque une erreur et tout s'arrete
 
 **6. Deux défauts de l'organisation actuelle du code (une page, un fichier)**
 
-> 
+> Le SQL, le PHP et le HTML sont melanges dans le meme fichier, c'est difficile a lire. Et le meme code se repete
+dans plusieurs pages, donc il faut le changer partout
 
 ---
 
@@ -194,11 +199,11 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☐ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☐ |
-| Requêtes préparées | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☐ | ☐ |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☒ |
+| Connexion et requêtes avec PDO | ☐ | ☐ | ☒ | ☐ |
+| Requêtes préparées | ☐ | ☐ | ☒ | ☐ |
+| Traitement d'un formulaire POST | ☐ | ☐ | ☒ | ☐ |
+| Échappement et failles XSS | ☐ | ☐ | ☐ | ☒ |
 
 ---
 
