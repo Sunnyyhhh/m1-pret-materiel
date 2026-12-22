@@ -1,3 +1,9 @@
+<?php
+require __DIR__ . '/inc/db.php';
+
+$pdo = connecter();
+$equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+?>
 <!DOCTYPE html>
 <html lang="fr" data-bs-theme="dark">
 <head>
@@ -47,30 +53,17 @@
         </tr>
     </thead>
     <tbody>
+      <?php foreach ($equipements as $eq): ?>
         <tr>
-        <td>VP-001</td><td>Vidéoprojecteur</td><td><span class="badge rounded-pill text-bg-success">Disponible</span></td>
-          <td>
-            <button type="button" class="btn btn-primary" style="--bs-btn-padding-y: .25rem; --bs-btn-padding-x: .5rem; --bs-btn-font-size: .75rem; background-color: rgb(255, 255, 255);">
-            <a href="detail.php">Voir</a>
-            </button>
-        </td>
+          <td><?= e($eq['reference']) ?></td>
+          <td><?= e($eq['designation']) ?></td>
+          <td><span class="badge rounded-pill text-bg-<?= couleur($eq['etat']) ?>"><?= e($eq['etat']) ?></span></td>
+          <td><a class="btn btn-sm btn-outline-primary" href="detail.php?id=<?= (int) $eq['id'] ?>">Voir</a></td>
         </tr>
-        <tr>
-        <td>VP-002</td><td>Câble USB-C</td><td><span class="badge rounded-pill text-bg-warning">Prêté</span></td>
-          <td>
-            <button type="button" class="btn btn-primary" style="--bs-btn-padding-y: .25rem; --bs-btn-padding-x: .5rem; --bs-btn-font-size: .75rem; background-color: rgb(255, 255, 255);">
-            <a href="detail.php">Voir</a>
-            </button>
-          </td>
-        </tr>
-        <tr>
-        <td>VP-003</td><td>Speaker</td><td><span class="badge rounded-pill text-bg-danger">En panne</span></td>
-          <td>
-            <button type="button" class="btn btn-primary" style="--bs-btn-padding-y: .25rem; --bs-btn-padding-x: .5rem; --bs-btn-font-size: .75rem; background-color: rgb(255, 255, 255);">
-            <a href="detail.php">Voir</a>
-            </button>
-        </td>
-        </tr>
+      <?php endforeach; ?>
+      <?php if (!$equipements): ?>
+        <tr><td colspan="4">Aucun équipement</td></tr>
+      <?php endif; ?>
     </tbody>
     </table>
     </div>
