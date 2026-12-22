@@ -21,12 +21,12 @@
     <div class="collapse navbar-collapse" id="navbarNav">
       <ul class="navbar-nav">
         <li class="nav-item">
-          <a class="nav-link" aria-current="page" href="index.html">Accueil-LogoImg</a>
+          <a class="nav-link" aria-current="page" href="index.php">Accueil-LogoImg</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link active" aria-current="page" href="liste.html">Équipements</a>
+          <a class="nav-link active" aria-current="page" href="liste.php">Équipements</a>
         </li><li class="nav-item">
-          <a class="nav-link" aria-current="page" href="formulaire.html">Nouveau prêt</a>
+          <a class="nav-link" aria-current="page" href="formulaire.php">Nouveau prêt</a>
         </li>
       </ul>
     </div>
@@ -51,7 +51,7 @@
         <td>VP-001</td><td>Vidéoprojecteur</td><td><span class="badge rounded-pill text-bg-success">Disponible</span></td>
           <td>
             <button type="button" class="btn btn-primary" style="--bs-btn-padding-y: .25rem; --bs-btn-padding-x: .5rem; --bs-btn-font-size: .75rem; background-color: rgb(255, 255, 255);">
-            <a href="detail.html">Voir</a>
+            <a href="detail.php">Voir</a>
             </button>
         </td>
         </tr>
@@ -59,7 +59,7 @@
         <td>VP-002</td><td>Câble USB-C</td><td><span class="badge rounded-pill text-bg-warning">Prêté</span></td>
           <td>
             <button type="button" class="btn btn-primary" style="--bs-btn-padding-y: .25rem; --bs-btn-padding-x: .5rem; --bs-btn-font-size: .75rem; background-color: rgb(255, 255, 255);">
-            <a href="detail.html">Voir</a>
+            <a href="detail.php">Voir</a>
             </button>
           </td>
         </tr>
@@ -67,7 +67,7 @@
         <td>VP-003</td><td>Speaker</td><td><span class="badge rounded-pill text-bg-danger">En panne</span></td>
           <td>
             <button type="button" class="btn btn-primary" style="--bs-btn-padding-y: .25rem; --bs-btn-padding-x: .5rem; --bs-btn-font-size: .75rem; background-color: rgb(255, 255, 255);">
-            <a href="detail.html">Voir</a>
+            <a href="detail.php">Voir</a>
             </button>
         </td>
         </tr>

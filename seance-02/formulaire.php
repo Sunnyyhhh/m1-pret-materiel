@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Équipements | Prêt de matériel</title>
+  <title>Nouveau prêt | Prêt de matériel</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
 </head>
@@ -19,12 +19,12 @@
     <div class="collapse navbar-collapse" id="navbarNav">
       <ul class="navbar-nav">
         <li class="nav-item">
-          <a class="nav-link" aria-current="page" href="index.html">Accueil-LogoImg</a>
+          <a class="nav-link" aria-current="page" href="index.php">Accueil-LogoImg</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" aria-current="page" href="liste.html">Équipements</a>
+          <a class="nav-link" aria-current="page" href="liste.php">Équipements</a>
         </li><li class="nav-item">
-          <a class="nav-link active" aria-current="page" href="formulaire.html">Nouveau prêt</a>
+          <a class="nav-link active" aria-current="page" href="formulaire.php">Nouveau prêt</a>
         </li>
       </ul>
     </div>

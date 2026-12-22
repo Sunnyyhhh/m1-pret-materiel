@@ -21,12 +21,12 @@
     <div class="collapse navbar-collapse" id="navbarNav">
       <ul class="navbar-nav">
         <li class="nav-item">
-          <a class="nav-link" aria-current="page" href="index.html">Accueil-LogoImg</a>
+          <a class="nav-link" aria-current="page" href="index.php">Accueil-LogoImg</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link active" aria-current="page" href="liste.html">Équipements</a>
+          <a class="nav-link active" aria-current="page" href="liste.php">Équipements</a>
         </li><li class="nav-item">
-          <a class="nav-link" aria-current="page" href="formulaire.html">Nouveau prêt</a>
+          <a class="nav-link" aria-current="page" href="formulaire.php">Nouveau prêt</a>
         </li>
       </ul>
     </div>
@@ -38,7 +38,7 @@
 </div>
 
   <div>
-    <a href="liste.html">← Retour à la liste</a>
+    <a href="liste.php">← Retour à la liste</a>
     <div class="card my-3">
       <div class="card-body">
         <div class="d-flex justify-content-between">
@@ -46,7 +46,7 @@
           <div><span class="badge rounded-pill text-bg-success">Disponible</span></div>
         </div>
         <p>Salle B12 · acheté en 2023</p>
-        <a href="formulaire.html" class="btn btn-primary">Emprunter</a>
+        <a href="formulaire.php" class="btn btn-primary">Emprunter</a>
       </div>
     </div>
     <h3>Historique des prêts</h3>
