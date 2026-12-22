@@ -5,7 +5,7 @@
 | **Numéro ETU** | ETU003174 |
 | **Nom et prénom** | RANARIVELO Miarisoa Fitahiana |
 | **Date** | 23/12/2026 |
-| **Durée réelle** | |
+| **Durée réelle** | 3 heures|
 | **Dépôt public** | https://github.com/Sunnyyhhh/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
 | **Dernier commit** | `735d4e1` (dernier commit de code) |
