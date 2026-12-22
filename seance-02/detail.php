@@ -1,3 +1,21 @@
+<?php
+require __DIR__ . '/inc/db.php';
+
+$pdo = connecter();
+$id = filter_var($_GET['id'] ?? null, FILTER_VALIDATE_INT);
+
+$requete = $pdo->prepare('SELECT * FROM equipements WHERE id = ?');
+$requete->execute([$id]);
+$eq = $requete->fetch();
+
+if ($eq) {
+    $requete = $pdo->prepare('SELECT * FROM prets WHERE equipement_id = ? ORDER BY date_sortie DESC, id DESC');
+    $requete->execute([$id]);
+    $prets = $requete->fetchAll();
+} else {
+    http_response_code(404);
+}
+?>
 <!DOCTYPE html>
 <html lang="fr" data-bs-theme="dark">
 <head>
@@ -39,21 +57,35 @@
 
   <div>
     <a href="liste.php">← Retour à la liste</a>
-    <div class="card my-3">
-      <div class="card-body">
-        <div class="d-flex justify-content-between">
-          <h2>VP-001 · Vidéoprojecteur</h2>
-          <div><span class="badge rounded-pill text-bg-success">Disponible</span></div>
+    <?php if (!$eq): ?>
+      <div class="alert alert-danger my-3">Équipement introuvable.</div>
+    <?php else: ?>
+      <div class="card my-3">
+        <div class="card-body">
+          <div class="d-flex justify-content-between">
+            <h2><?= e($eq['reference']) ?> · <?= e($eq['designation']) ?></h2>
+            <div><span class="badge rounded-pill text-bg-<?= couleur($eq['etat']) ?>"><?= e($eq['etat']) ?></span></div>
+          </div>
+          <?php if ($eq['etat'] === 'Disponible'): ?>
+            <a href="formulaire.php?equipement=<?= (int) $eq['id'] ?>" class="btn btn-primary">Emprunter</a>
+          <?php endif; ?>
         </div>
-        <p>Salle B12 · acheté en 2023</p>
-        <a href="formulaire.php" class="btn btn-primary">Emprunter</a>
       </div>
-    </div>
-    <h3>Historique des prêts</h3>
-    <ul>
-      <li>Rakoto · 12/11 → 14/11</li>
-      <li>Rasoa · 03/11 → 05/11</li>
-    </ul>
+      <h3>Historique des prêts</h3>
+      <?php if (!$prets): ?>
+        <p>Aucun prêt</p>
+      <?php endif; ?>
+      <ul>
+        <?php foreach ($prets as $pret): ?>
+          <li>
+            <?= e($pret['emprunteur']) ?> · <?= e($pret['date_sortie']) ?> → <?= e($pret['date_retour_prevue']) ?>
+            <?php if ($pret['date_retour_effective']): ?>
+              (rendu le <?= e($pret['date_retour_effective']) ?>)
+            <?php endif; ?>
+          </li>
+        <?php endforeach; ?>
+      </ul>
+    <?php endif; ?>
   </div>
 
     <footer class="border-top text-center text-body-secondary py-3">
