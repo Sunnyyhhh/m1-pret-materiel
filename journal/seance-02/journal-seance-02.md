@@ -32,7 +32,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 08h00 | 1 | Ajout de la partie preparation pour seance 2 - Refonte seance 2 apres brouillon - creation base de donnees | Completer les pages de connexion a la base | demande aide IA pour completer |
-| | 2 | | | |
+| 09h00 | 2 | Modification de la liste statique en liste dynamique | Oubli des fonctions d'appels et modeles d'appel de requetes| Documentation IA |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -49,7 +49,9 @@ PDO::ERRMODE_EXCEPTION permet de reperer les erreurs possibles dans les requetes
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
-> Réponse :
+> Réponse : La difference entre `<?= ... ?>` et `<?php echo ... ?>` est que la representation avec <?php ?> permet de rediger du code dans la balise (boucle / condition ou autre) mais la premiere balise ne permet que d'afficher qu'un seul element.
+
+(int) est mis devant pour pouvoir transformer la valeur a afficher en nombre entier et eviter d'y mettre un script non desire potentiellement dangeureux
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
