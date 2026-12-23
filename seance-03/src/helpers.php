@@ -9,3 +9,30 @@ function e(?string $texte): string
 {
     return htmlspecialchars($texte ?? '', ENT_QUOTES, 'UTF-8');
 }
+
+function url(string $chemin): string
+{
+    return $chemin;
+}
+
+function rediriger(string $chemin): void
+{
+    header('Location: ' . url($chemin));
+    exit;
+}
+
+function vue(string $gabarit, array $donnees, string $titre): void
+{
+    extract($donnees);
+    ob_start();
+    require RACINE . "/templates/$gabarit.php";
+    $contenu = ob_get_clean();
+    require RACINE . '/templates/layout.php';
+}
+
+function erreur(int $code, string $message): void
+{
+    http_response_code($code);
+    echo $message;
+    exit;
+}

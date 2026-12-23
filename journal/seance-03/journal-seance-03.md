@@ -64,7 +64,9 @@ On convertit justement les parametres en entier pour eviter une injection XSS po
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
-> Réponse :
+> Réponse : 
+Actuellement, on ecrit la logique par rapport a une lien une seule fois grace a actions.php contrairement a avant ou il fallait ecrire ca directement dans le fichier concerne + avec repetitions possibles comme avant on devait initier la connexion a la base a chaque page, appeler header et footer a chaque page aussi.
+1 fichier est accessible directement depuis le navigateur: index.php qui est le point d'entree unique de l'application
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
