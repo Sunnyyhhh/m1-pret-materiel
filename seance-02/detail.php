@@ -1,3 +1,21 @@
+<?php 
+  require __DIR__ . '/inc/db.php';
+
+    $pdo = connecter();
+
+    // avoir les equipements dispo
+    $equipementsDispo = $pdo->query("SELECT * FROM equipements WHERE etat = 'Disponible'")->fetchAll();
+
+    //recuperer l'id preselectionne
+    $id = $_GET['id'];
+
+    //charger donnees sur cet element
+    $equipementSelectionne = $pdo->query("SELECT * FROM equipements WHERE id = $id")-> fetchAll();
+
+    //couleurs piles
+    $couleurs = ['Disponible' => 'success', 'En panne' => 'danger', 'Prêté' => 'warning']
+
+?>
 <!DOCTYPE html>
 <html lang="fr" data-bs-theme="dark">
 <head>
@@ -42,11 +60,11 @@
     <div class="card my-3">
       <div class="card-body">
         <div class="d-flex justify-content-between">
-          <h2>VP-001 · Vidéoprojecteur</h2>
-          <div><span class="badge rounded-pill text-bg-success">Disponible</span></div>
+          <h2><?= e($equipementSelectionne[0]['reference'])?> · <?= e($equipementSelectionne[0]['designation'])?></h2>
+          <div><span class="badge rounded-pill text-bg-<?= e($couleurs[$equipementSelectionne[0]['etat']])?>"><?= e($equipementSelectionne[0]['etat'])?></span></div>
         </div>
         <p>Salle B12 · acheté en 2023</p>
-        <a href="formulaire.php" class="btn btn-primary">Emprunter</a>
+        <a href="formulaire.php?equipement=<?php echo $id ?>" class="btn btn-primary">Emprunter</a>
       </div>
     </div>
     <h3>Historique des prêts</h3>

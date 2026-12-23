@@ -33,7 +33,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |---|---|---|---|---|
 | 08h00 | 1 | Ajout de la partie preparation pour seance 2 - Refonte seance 2 apres brouillon - creation base de donnees | Completer les pages de connexion a la base | demande aide IA pour completer |
 | 09h00 | 2 | Modification de la liste statique en liste dynamique | Oubli des fonctions d'appels et modeles d'appel de requetes| Documentation IA |
-| | 3 | | | |
+| 11h30 | 3 | Ajout metier emprunt + tests| verification integrite formulaire | utilisation de $_SERVER['REQUEST_METHOD'] === 'POST' + conditions |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -43,7 +43,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 1 : quelle différence de comportement entre `php init.php` lancé une première fois et une seconde fois ? Quel rôle joue `PDO::ERRMODE_EXCEPTION` ? Pourquoi le fichier `.sqlite` n'est-il pas versionné ?**
 
-> Réponse : La difference entre le lancement de php init.php une premiere fois et d'autres fois est que la premiere fois, cette commande creee la base de donnees or que les autres fois, elle met a jour la base de donnee qui existe deja. 
+> Réponse : La difference entre le lancement de php init.php une premiere fois et d'autres fois est que la premiere fois, cette commande creee la base de donnees or que les autres fois, elle met a jour la base de donnee qui existe deja de maniere radicale en supprimant ce qui existe et en reconstruisant la totalite de la base. 
 Le fichier .sqlite n'est pas versionne car c'est directement la base de donnee utilisee et actuelle.
 PDO::ERRMODE_EXCEPTION permet de reperer les erreurs possibles dans les requetes SQL
 
@@ -55,7 +55,9 @@ PDO::ERRMODE_EXCEPTION permet de reperer les erreurs possibles dans les requetes
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
-> Réponse :
+> Réponse : Avec la redirection, F5 recharge juste la page liste, rien n'est enregistre une deuxieme fois
+Sans la redirection, le navigateur demande si on veut renvoyer le formulaire. Si on accepte, le pret est envoye une deuxieme fois
+Dans mon application, il serait quand meme bloque car l'equipement est deja « Prêté »
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 

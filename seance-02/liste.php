@@ -1,3 +1,11 @@
+<?php
+    require __DIR__ . '/inc/db.php';
+
+    $pdo = connecter();
+    $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+
+    $couleurs = ['Disponible' => 'success', 'En panne' => 'danger', 'Prêté' => 'warning']
+?>
 <!DOCTYPE html>
 <html lang="fr" data-bs-theme="dark">
 <head>
@@ -12,12 +20,7 @@
 
   <div>
     <h2>Équipements</h2>
-    <?php
-    require __DIR__ . '/inc/db.php';
-
-    $pdo = connecter();
-      $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
-    ?>
+  
     <div class="bar">
       <nav class="navbar navbar-expand-lg bg-body-tertiary">
         <div class="container-fluid">
@@ -55,12 +58,15 @@
             <tr>
               <td><?= e($eq['reference']) ?></td>
               <td><?= e($eq['designation']) ?></td>
-              <td><?= e($eq['etat']) ?></td>
+              <td><span class="badge rounded-pill text-bg-<?= e($couleurs[$eq['etat']])?>"><?= e($eq['etat'])?></span></td>
               <td><a class="btn btn-sm btn-outline-primary" href="detail.php?id=<?= (int) $eq['id'] ?>">Voir</a></td>
             </tr>
           <?php endforeach; ?>
         </tbody>
         </table>
+        <?php if(empty($equipements)) {?>
+            <p>Aucun equipement a afficher</p>
+        <?php }?>
     </div>
 
     <footer class="border-top text-center text-body-secondary py-3">
