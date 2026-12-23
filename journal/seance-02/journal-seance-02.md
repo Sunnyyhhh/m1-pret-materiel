@@ -2,14 +2,14 @@
 
 | | |
 |---|---|
-| **Numéro ETU** | ETU003174 |
-| **Nom et prénom** | RANARIVELO Miarisoa Fitahiana |
-| **Date** | 23/12/2026 |
-| **Durée réelle** | 3 heures|
+| **Numéro ETU** | ETU 003174|
+| **Nom et prénom** | RANARIVELO Miarisoa Fitahiana|
+| **Date** | 22/12/2026 |
+| **Durée réelle** | |
 | **Dépôt public** | https://github.com/Sunnyyhhh/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
-| **Dernier commit** | `735d4e1` (dernier commit de code) |
-| **Système et version de PHP** | Windows 11, PHP 8.2.12 (XAMPP), `pdo_sqlite` active |
+| **Dernier commit** | commit refonte seance-02 partie 7|
+| **Système et version de PHP** | Windows - php PHP 8.6.1 |
 
 ---
 
@@ -19,9 +19,9 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☒ |
-| Connexion et requêtes avec PDO | ☒ | ☐ | ☐ | ☐ |
-| Requêtes préparées | ☐ | ☒ | ☐ | ☐ |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☒ | ☐ |
+| Connexion et requêtes avec PDO | ☐ | ☒ | ☐ | ☐ |
+| Requêtes préparées | ☐ | ☐ | ☒ | ☐ |
 | Traitement d'un formulaire POST | ☐ | ☐ | ☒ | ☐ |
 | Échappement et failles XSS | ☐ | ☐ | ☐ | ☒ |
 
@@ -31,48 +31,58 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | Schéma SQL, connexion PDO, script `init.php`. Base créée avec 4 équipements et 3 prêts | La commande `php` n'est pas reconnue dans le terminal | Lancer `C:\xampp\php\php.exe` avec son chemin complet |
-| | 2 | Tableau de `liste.php` rempli depuis la base, pastilles de couleur, message « Aucun équipement » testé avec une base vide |  |  |
-| | 3 | Formulaire en GET et POST, validation côté serveur, transaction, redirection |  |  |
-| | 4 | Page détail avec historique, erreur 404, bouton « Emprunter » si disponible. La redirection du formulaire mène à cette page |  |  |
-| | 5 | Création de `inc/header.php` et `inc/footer.php`, utilisés par les 4 pages |  |  |
-| | 6 | Recherche dans la liste. Injection SQL et XSS reproduites en local puis corrigées |  |  |
-| | 7 | Défi D : nombre d'équipements par état sur `index.php` | `GROUP BY` ne renvoie pas un état qui n'a aucun équipement | Partir d'un tableau avec les trois états à 0 |
+| 08h00 | 1 | Ajout de la partie preparation pour seance 2 - Refonte seance 2 apres brouillon - creation base de donnees | Completer les pages de connexion a la base | demande aide IA pour completer |
+| 09h00 | 2 | Modification de la liste statique en liste dynamique | Oubli des fonctions d'appels et modeles d'appel de requetes| Documentation IA |
+| 11h30 | 3 | Ajout metier emprunt + tests| verification integrite formulaire | utilisation de $_SERVER['REQUEST_METHOD'] === 'POST' + conditions |
+| 12h00 | 4 | Modification de la page detail (+ de precisions metier) | - | - |
+| 13h00| 5 | Inclusion header et footer | -  | -  |
+| 14h00 | 6 | Tests securite A et B | -  |  - |
+| 15h00 | 7 | Defi A | | |
 
 ### Questions posées par le TP
 
 **Partie 1 : quelle différence de comportement entre `php init.php` lancé une première fois et une seconde fois ? Quel rôle joue `PDO::ERRMODE_EXCEPTION` ? Pourquoi le fichier `.sqlite` n'est-il pas versionné ?**
 
-> Réponse : Le résultat est le même : « Base créée : 4 équipements ». Le script supprime les tables puis les recrée, donc les prêts ajoutés entre-temps sont perdus. `ERRMODE_EXCEPTION` fait lever une exception par PDO quand une requête échoue, donc l'erreur se voit tout de suite. Le fichier `.sqlite` n'est pas versionné car il se recrée avec `init.php` et contient des données qui changent.
+> Réponse : La difference entre le lancement de php init.php une premiere fois et d'autres fois est que la premiere fois, cette commande creee la base de donnees or que les autres fois, elle met a jour la base de donnee qui existe deja de maniere radicale en supprimant ce qui existe et en reconstruisant la totalite de la base. 
+Le fichier .sqlite n'est pas versionne car c'est directement la base de donnee utilisee et actuelle.
+PDO::ERRMODE_EXCEPTION permet de reperer les erreurs possibles dans les requetes SQL
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
-> Réponse : Il n'y a pas de différence de résultat : `<?= ... ?>` est la forme courte de `<?php echo ... ?>`. `(int)` force un nombre entier, donc rien d'autre ne peut se glisser dans le lien.
+> Réponse : La difference entre `<?= ... ?>` et `<?php echo ... ?>` est que la representation avec <?php ?> permet de rediger du code dans la balise (boucle / condition ou autre) mais la premiere balise ne permet que d'afficher qu'un seul element.
+
+(int) est mis devant pour pouvoir transformer la valeur a afficher en nombre entier et eviter d'y mettre un script non desire potentiellement dangeureux
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
-> Réponse : F5 recharge seulement la page de détail avec une requête GET. Le prêt n'est pas enregistré deux fois. Sans la redirection, F5 renvoie le POST. Un essai sur une copie sans redirection donne « Cet équipement n'est pas disponible » au deuxième envoi : la validation bloque le doublon, mais l'utilisateur voit une erreur. Sans cette validation, le prêt serait enregistré deux fois.
+> Réponse : Avec la redirection, F5 recharge juste la page liste, rien n'est enregistre une deuxieme fois
+Sans la redirection, le navigateur demande si on veut renvoyer le formulaire. Si on accepte, le pret est envoye une deuxieme fois
+Dans mon application, il serait quand meme bloque car l'equipement est deja « Prêté »
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
-> Réponse : 37 lignes non vides étaient identiques entre les 4 pages (45 entre l'accueil, la liste et le détail). Si le fichier manque, `include` affiche un avertissement et la page continue, alors que `require` arrête tout. Le partage de variables est fragile : `header.php` attend `$titre` et `$page`. Si une page oublie de les définir ou change leur nom, l'en-tête ne marche plus bien.
+> Réponse : Avant la factorisation, 46 lignes de mes fichiers etaient identiques. `include` et `require` inserent tous les deux un fichier.
+Si le fichier n'existe pas, `include` affiche un avertissement et la page continue, alors que `require` arrete la page.
+Le partage de variables est fragile car `header.php` a besoin de `$titre` et `$page`, mais c'est a chaque page de les definir avant.
+Si on oublie ou si on se trompe de nom, on a une erreur ou un mauvais titre.
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
-> Réponse : Non. La requête préparée protège la base contre l'injection SQL, mais elle enregistre `<script>` comme un texte normal. Il faut l'échappement HTML au moment de l'affichage. Les deux ne sont pas interchangeables : l'une protège la requête SQL, l'autre protège la page HTML.
-
+> Réponse : Une requete preparee ne suffit pas a assurer la securite de l'application et ces deux methodes ne sont pas interchangeables car chacune a sa fonction 
+preparation requete -> eviter injection SQL
+echappement HTML -> eviter injection XSS
 ---
 
 ## 3. Tests du formulaire (partie 3)
 
 | Test | Résultat observé | Conforme au cahier des charges ? |
 |---|---|---|
-| Formulaire vide | Le navigateur bloque l'envoi (« Veuillez renseigner ce champ. »). Sans ce contrôle, le serveur affiche 5 erreurs | Oui |
-| E-mail invalide | Avec `abc`, le navigateur bloque l'envoi. Envoyé avec curl, le serveur affiche « L'e-mail n'est pas valide. » et garde la saisie | Oui |
-| Retour antérieur à la sortie | « Le retour prévu ne peut pas être avant la sortie. » La saisie est conservée | Oui |
-| Prêt valide : prêt enregistré, état de l'équipement modifié | Prêt ajouté dans l'historique, RP-003 passe à « Prêté » | Oui |
-| Actualisation (F5) après enregistrement | Une requête GET sur la page détail, toujours un seul prêt | Oui |
-| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | Valeur changée en `2` par JavaScript dans la page : « Cet équipement n'est pas disponible. » Rien n'est enregistré | Oui |
+| Formulaire vide | Erreur - obligation remplir les champs| Oui |
+| E-mail invalide | | |
+| Retour antérieur à la sortie | Pas d'enregistrement, demande d'une date valide| Oui |
+| Prêt valide : prêt enregistré, état de l'équipement modifié | Changement etat de l'equipement - enregistrement pret | Oui |
+| Actualisation (F5) après enregistrement | Pas de demande d'une action double| Oui |
+| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | Refus d'enregistrement | Oui |
 
 ---
 
@@ -80,24 +90,29 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 ### Expérience A : injection SQL
 
-- **Requête avec concaténation** (copiez la ligne de code) : `$sql = "SELECT * FROM equipements WHERE designation LIKE '%" . $q . "%' ORDER BY reference";`
-- **Recherche normale** (valeur saisie et résultat) : `Cam` affiche seulement CA-007, Caméra
-- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication :
-  - Requête : `SELECT * FROM equipements WHERE designation LIKE '%' OR '1'='1%' ORDER BY reference`
-  - Résultat : les 4 équipements s'affichent (`injection-avant.png`)
-  - Explication : l'apostrophe ferme le texte SQL et la suite est lue comme du SQL. La condition devient `LIKE '%'`, qui est vraie pour toutes les lignes. Une apostrophe seule provoque une erreur SQL
+- **Requête avec concaténation** (copiez la ligne de code) :     $sql = "SELECT * FROM equipements WHERE designation LIKE '%$q%' ORDER BY reference";
+
+- **Recherche normale** (valeur saisie et résultat) : cam - camera ...
+- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication : 
+Requete obtenue : "SELECT * FROM equipements WHERE designation LIKE 'or '1'=1' ORDER BY reference"
+
+La liste de tous les equipements est affichee car la condition  OR '1'='1 est toujours vraie . Ceci est du a la concatenation de la requete
 - **Correction appliquée** (copiez la ligne de code) :
-  - `$requete = $pdo->prepare('SELECT * FROM equipements WHERE designation LIKE ? ORDER BY reference');`
-  - `$requete->execute(['%' . $q . '%']);`
-- **Résultat après correction** : la même recherche affiche « Aucun équipement » (`injection-apres.png`). `Cam` marche toujours
+Securiser la requete en la preparant et supprimant la concatenation : 
+$q = $_GET['q'] ?? '';
+    $sql = $pdo->prepare("SELECT * FROM equipements WHERE designation LIKE ? ORDER BY reference");
+    $sql->execute(["%$q%"]);
+    $equipements = $sql->fetchAll();
+- **Résultat après correction** : 
+Apres correction, le test avec OR '1'='1 ne retourne plus aucun equipement.
 
 ### Expérience B : faille XSS
 
-- **Ligne de code sans échappement** : `<?= $pret['emprunteur'] ?>`
-- **Valeur enregistrée** : `<script>alert('XSS')</script>`
-- **Comportement observé dans la page** : une alerte « XSS » s'ouvre dans Chrome au chargement. Le nom est vide dans l'historique (`xss-avant.png`)
-- **Explication** : le nom est envoyé tel quel dans le HTML, donc le navigateur l'exécute comme un script
-- **Correction appliquée et résultat** : `<?= e($pret['emprunteur']) ?>`. Plus d'alerte, le nom s'affiche comme du texte (`xss-apres.png`)
+- **Ligne de code sans échappement** :             <li><?= $histo['emprunteur'] ?>· <?= e($histo['date_sortie'])?> <?php if($histo['date_retour_effective']) {?>→ <?= e($histo['date_retour_effective'])?><?php }?></li>
+- **Valeur enregistrée** : le nom de la personne qui emprunte est null + les autres valeurs sont mises en base 
+- **Comportement observé dans la page** : - changement de statut vers prete , affichage d'une alerte XSS
+- **Explication** : un script javascript a pu etre injecte au code car le code n est pas echappe et n'a donc pas traite la partie <script> comme etant du simple html mais a vraiment execute le code
+- **Correction appliquée et résultat** : Retour vers echappement pour l'affichage - le script injecter devient un html futile
 
 ---
 
@@ -135,18 +150,19 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| `Le terme «php» n'est pas reconnu comme nom d'applet de commande, fonction, fichier de script ou programme exécutable.` | PHP est dans `C:\xampp\php`, mais le PATH contient `D:\xampp\php` | Utiliser le chemin complet | Corriger le PATH |
-| `PHP Warning:  Module "openssl" is already loaded in Unknown on line 0` | L'extension est chargée deux fois par PHP | Aucune, cela ne gêne pas l'application | Vérifier les lignes `extension=` de `php.ini` |
-| `SQLSTATE[HY000]: General error: 1 unrecognized token` dans `liste.php` | Recherche d'une apostrophe avec la requête concaténée (partie 6) | Requête préparée | Ne jamais concaténer une valeur saisie |
+| | | | |
 
 ---
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) : D, tableau de bord
-- **Démarche suivie** : une seule requête `SELECT etat, COUNT(*) AS nombre FROM equipements GROUP BY etat`, puis une carte par état
-- **Résultat** (captures dans `journal/seance-02/captures/`) : `tableau-de-bord.png`. 2 disponibles, 1 prêté, 1 en panne. Après un prêt : 1, 2 et 1
-- **Limites constatées** : les trois états sont écrits en dur dans `index.php`
+- **Défi choisi** (A, B, C ou D) : A
+- **Démarche suivie** : 
+Ajout de bouton rendre si pas encore de date_retour_effective
+Ajout de la logique de retour dans page retour.php
+Ajout de formulaire de retour avec seulement la date dans retour.php
+- **Résultat** (captures dans `journal/seance-02/captures/`) : Fait
+- **Limites constatées** : le retour de plusieurs equipements en meme temps devrait etre faisable
 
 ---
 
@@ -154,45 +170,42 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 **1. Différence entre GET et POST, avec un usage de chacun dans l'application**
 
-> GET envoie les donnees dans l'adresse de la page, on peut les voir. Je l'utilise pour la recherche dans la liste (`liste.php?q=...`)
-POST envoie les donnees dans la requete, elles ne sont pas dans l'adresse Je l'utilise pour enregistrer un pret
+> GET envoi les donnees via URL et affichee dans le lien directement.
+POST envoie les donnees sans afficher ces dernieres dans l'url
+GET est utilise pour faire la recherche dans la liste par exemple tandis que POST est utilise pour soumettre les formulaires.
 
 **2. Pourquoi une requête préparée plutôt qu'une concaténation ?**
 
-> Avec une concatenation, quelqu'un peut taper du SQL dans un champ et changer la requete (injection SQL). Avec une requete preparee,
-la valeur est envoyee a part, donc elle reste une simple valeur
+> Pour eviter de subir une attaque SQL , assurer plus de securite a l'application et eviter les fuites de donnees 
 
 **3. Rôle de `htmlspecialchars`, et faille évitée**
 
-> Elle transforme les caracteres speciaux comme `<` et `>` pour qu'ils s'affichent comme du texte. Ca evite la faille XSS,
-quand quelqu'un met un `<script>` dans un champ et que le navigateur l'execute
+> htmlspecialchars permet d'echapper les affichages dans le front et evite l'attaque XSS ou injection de script
 
 **4. Pourquoi rediriger après un POST réussi ?**
 
-> Sans redirection, si on actualise la page avec F5, le formulaire peut etre envoye une deuxieme fois. Avec la redirection,
-F5 recharge juste la page affichee
+> Pour eviter de faire la meme action 2 fois de suite => fausser les donnees
 
 **5. Différence entre `include` et `require`**
 
-> Si le fichier n'existe pas, `include` affiche un avertissement et la page continue. `require` provoque une erreur et tout s'arrete
+> require est essentiel et la page ne fonctionne pas sans l'utilisation / oubli tandis que include permet quand meme a la page de marcher mais n'affiche juste pas ce qui lui concerne. Tous les deux permettent d'importer des fichiers + faire affichage 
 
 **6. Deux défauts de l'organisation actuelle du code (une page, un fichier)**
 
-> Le SQL, le PHP et le HTML sont melanges dans le meme fichier, c'est difficile a lire. Et le meme code se repete
-dans plusieurs pages, donc il faut le changer partout
+> Les logiques metiers se repetent et sont directement faits en haut de page, possibilite de repetition de code dans detail et retour on fetch les donnees sur l'equipement specifique
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
+- **Une notion maintenant claire** : Notion de securite contre les injections, traitement formulaires et utilisation GET/POST
+- **Une notion encore floue** : Connexion POO
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Part du travail assistée par l'IA** (estimation en %) : 20%
 - **Trois répétitions ou défauts repérés dans mon code actuel** (pour la séance 3) :
-  1. Le SQL est au milieu des pages HTML
-  2. La lecture d'un équipement et le test « Disponible » sont répétés dans `detail.php` et `formulaire.php`
-  3. Les noms de fichiers sont écrits en dur dans les liens
+  1. Repetition de code
+  2. Code logique php au milieu d'html
+  3. Page dediee au retour or que c'est juste la date qu'on fournit -> possibilite de modal
 - **Question à poser en début de séance 3** :
 
 ### Niveau perçu après la séance
@@ -200,9 +213,9 @@ dans plusieurs pages, donc il faut le changer partout
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
 | Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☒ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☒ | ☐ |
-| Requêtes préparées | ☐ | ☐ | ☒ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☒ | ☐ |
+| Connexion et requêtes avec PDO | ☐ | ☒ | ☐ | ☐ |
+| Requêtes préparées | ☐ | ☐ | ☐ | ☒ |
+| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☒ |
 | Échappement et failles XSS | ☐ | ☐ | ☐ | ☒ |
 
 ---
@@ -214,4 +227,4 @@ dans plusieurs pages, donc il faut le changer partout
 - [x] Journal placé dans `journal/seance-02/` du dépôt public
 - [x] Captures dans `journal/seance-02/captures/`
 - [x] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
-- [ ] Tag `seance-02` créé et poussé
+- [x] Tag `seance-02` créé et poussé
