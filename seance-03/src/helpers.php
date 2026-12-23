@@ -27,6 +27,8 @@ function vue(string $gabarit, array $donnees, string $titre): void
     ob_start();
     require RACINE . "/templates/$gabarit.php";
     $contenu = ob_get_clean();
+    $flash = $_SESSION['flash'] ?? null;
+    unset($_SESSION['flash']);
     require RACINE . '/templates/layout.php';
 }
 

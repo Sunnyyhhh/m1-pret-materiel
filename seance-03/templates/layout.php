@@ -36,6 +36,9 @@
   </div>
 </nav>
 </div>
+<?php if ($flash): ?>
+  <p class="alert alert-success"><?= e($flash) ?></p>
+<?php endif; ?>
 <?= $contenu ?>
 <footer class="border-top text-center text-body-secondary py-3">
     <p class="mb-0">© 2026 ITUniversity</p>

@@ -94,6 +94,7 @@
                 throw $ex;
             }
 
+            $_SESSION['flash'] = 'Pret enregistre'; 
             rediriger("/equipements/$idChoisi");
         }
 
@@ -137,6 +138,7 @@
             throw $ex;
         }
 
+        $_SESSION['flash'] = 'Retour enregistre';
         rediriger('/equipements/' . $pret[0]['equipement_id']);
     }
 

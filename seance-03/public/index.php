@@ -1,4 +1,6 @@
 <?php
+
+session_start();
 require __DIR__ . '/../src/config.php';
 require __DIR__ . '/../src/db.php';
 require __DIR__ . '/../src/helpers.php';

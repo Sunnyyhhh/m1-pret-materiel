@@ -106,25 +106,33 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : Partie 2 / routeur
+- **Essai seul avant le prompt (durée, résultat)** : j'ai lu la partie mais je n'ai pas compris les motifs (duree : A COMPLETER)
+- **Prompt envoyé** : « explique moi ca, je capte pas » avec `routes.php`
+- **Réponse retenue (résumé)** : explication des routes et des motifs, puis des indices pour remplir les trous
+- **Réponse rejetée ou modifiée, avec la raison** : aucune, mais je me suis trompee en remplissant : `\d` sans le `+`, et `'int'` au lieu de `'intval'`
+- **Vérification effectuée (documentation, test, relecture du code)** : test des adresses dans le navigateur et avec curl
+- **Apprentissage (une phrase, avec vos mots)** : le routeur lit l'adresse et la methode, et appelle la bonne fonction
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : Partie 3 / migration
+- **Essai seul avant le prompt (durée, résultat)** : A COMPLETER
+- **Prompt envoyé** : mon `actions.php` et mes gabarits, pour savoir ce qu'il restait a changer
+- **Réponse retenue (résumé)** : les fonctions de `helpers.php` (dont `vue()`), `afficher_formulaire()` et `action_retour()` proposees par l'IA. J'ai deplace le reste de mon code de la seance 2 moi-meme
+- **Réponse rejetée ou modifiée, avec la raison** : l'IA mettait la date de retour dans la fiche, j'ai garde ma page de retour car je la preferais
+- **Vérification effectuée (documentation, test, relecture du code)** : test d'un pret et d'un retour, et les 9 tests curl
+- **Apprentissage (une phrase, avec vos mots)** : `ob_start` garde le HTML au lieu de l'afficher, pour le mettre dans la mise en page
 
-*(Dupliquez le bloc autant de fois que nécessaire.)*
+### Échange n° 3
+
+- **Partie / niveau** : Partie 6 / defi B et journal
+- **Essai seul avant le prompt (durée, résultat)** : aucun pour le defi
+- **Prompt envoyé** : aide pour le defi B et relecture de mes reponses
+- **Réponse retenue (résumé)** : brouillon du message de confirmation, aide pour rediger le journal, indices pour l'auto-evaluation
+- **Réponse rejetée ou modifiée, avec la raison** : j'ai garde mes propres mots pour plusieurs reponses
+- **Vérification effectuée (documentation, test, relecture du code)** : F5 apres un pret, le message disparait
+- **Apprentissage (une phrase, avec vos mots)** : la session garde une information d'une page a l'autre
 
 ---
 
@@ -134,16 +142,18 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
-
+| `Call to undefined function action_liste()`, `router.php` ligne 17 | La fonction n'etait pas ecrite dans `actions.php` | Ajouter `action_liste()` | Verifier qu'il y a une fonction par route |
+| `no such table: equipements`, `actions.php` ligne 29 | La base etait vide | Lancer `php init.php` | Lancer `init.php` apres avoir copie le projet |
+| `PDO::exec(): Argument #1 ($statement) must not be empty`, `init.php` ligne 10 | `schema.sql` etait vide | Copier celui de la seance 2 | Verifier le contenu des fichiers copies |
+| `Call to undefined function vue()`, `actions.php` ligne 35 | `vue()` n'etait pas dans `helpers.php` | Ajouter la fonction | Ecrire les fonctions d'aide avant de les utiliser |
 ---
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-03/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : B, message de confirmation
+- **Démarche suivie** : brouillon propose par l'IA. Le message est mis dans la session avant la redirection, car les variables sont perdues quand on change de page. `vue()` le lit puis l'efface avec `unset`, et `layout.php` l'affiche
+- **Résultat** (captures dans `journal/seance-03/captures/`) : `flash-pret.png` (le message s'affiche apres un pret) et `flash-apres-f5.png` (il disparait apres F5)
+- **Limites constatées** : un seul message a la fois, et il faut que les cookies soient acceptes dans le navigateur, sinon la session ne marche pas
 
 ---
 
@@ -151,60 +161,66 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Définissez le point d'entrée unique et indiquez le problème de la séance 2 qu'il résout**
 
-> 
+> Le point d'entree unique est la seule partie de l'application accessible via le navigateur et expose vers l'exterieur
+Le probleme resolu est que maintenant le code a un point d'entree unique et qu'un seul element est expose donc maintenant le code est bien organise + mieux securise
 
 **2. Pourquoi `public/` est-il le seul dossier exposé par le serveur ?**
 
-> 
+> Pour assurer une securite maximale en n'exposant qu'un element (pas la base ni les pages)
 
 **3. Que contient `$_SERVER['REQUEST_URI']` et comment isole-t-on le chemin ?**
 
-> 
+> Cela contient le path utilise par l'application (ex dans http://localhost:8000/equipements?id=2), l'URI est id=2
+qui permet aussi de definir les actions effectuees en fonction de cet appel et de passer les parametres necessaires a cette action.
 
 **4. Quelle différence entre une erreur 404 et une erreur 405 ?**
 
-> 
+> 404 -> path n'existe pas
+405 -> path existe mais la methode est recalee (ex: methode POST exigee)
 
 **5. Quel est le rôle de `ob_start()` et `ob_get_clean()` dans la fonction `vue()` ?**
 
-> 
+> Dans la fonction vue() ob_start() et ob_get_clean() permettent de charger et stocker HTML avant de l'afficher pour s'assurer qu'il sera au bon endroit.
+Charger sans afficher au debut puis stocker la valeur
 
 **6. Deux défauts de l'organisation actuelle (fonctions globales, SQL dans les actions...)**
 
 > 
+1 . Une fonction contient beaucoup d'elements a la fois par exemple dans actions : requetes SQL, erreurs,...
+2 . Fonctions generalisees a envisager pour eviter les repetitions
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
+- **Une notion maintenant claire** : Structure code organise
+- **Une notion encore floue** : redaction fonctions actions convenables a des chemins
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Part du travail assistée par l'IA** (estimation en %) : 40%
 - **Trois limites de mon code actuel (pour la séance 4)** :
-  1.
-  2.
-  3.
+  1. Une fonction fait trop de choses a la fois : `action_enregistrer` lit le formulaire, verifie les erreurs et fait le SQL
+  2. Des requetes SQL se repetent dans plusieurs actions (ex : chercher un equipement dans `action_detail` et `action_enregistrer`)
+  3. Tout est en fonctions globales, il n'y a pas de classe pour representer un equipement ou un pret
 - **Question à poser en début de séance 4** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | ☐ |
-| Écrire une expression régulière simple | ☐ | ☐ | ☐ | ☐ |
-| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☐ | ☐ |
-| Notions de sécurité d'un serveur web | ☐ | ☐ | ☐ | ☐ |
+| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☒ | ☐ |
+| Écrire une expression régulière simple | ☐ | ☐ | ☒ | ☐ |
+| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☒ | ☐ |
+| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☒ | ☐ | ☐ |
+| Notions de sécurité d'un serveur web | ☐ | ☐ | ☒ | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application
-- [ ] Aucun fichier PHP hors de `public/index.php` n'est accessible directement
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-03/` du dépôt public
-- [ ] Captures dans `journal/seance-03/captures/`
-- [ ] Sources placées dans `seance-03/`, commits poussés
-- [ ] Tag `seance-03` créé et poussé
+- [X] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application
+- [X] Aucun fichier PHP hors de `public/index.php` n'est accessible directement
+- [X] Numéro ETU renseigné en tête de journal
+- [X] Journal placé dans `journal/seance-03/` du dépôt public
+- [X] Captures dans `journal/seance-03/captures/`
+- [X] Sources placées dans `seance-03/`, commits poussés
+- [X] Tag `seance-03` créé et poussé

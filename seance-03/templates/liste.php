@@ -18,7 +18,7 @@
               <td><?= e($eq['reference']) ?></td>
               <td><?= e($eq['designation']) ?></td>
               <td><span class="badge rounded-pill text-bg-<?= e($couleurs[$eq['etat']])?>"><?= e($eq['etat'])?></span></td>
-              <td><a class="btn btn-sm btn-outline-primary" href="detail.php?id=<?= (int) $eq['id'] ?>">Voir</a></td>
+              <td><a class="btn btn-sm btn-outline-primary" href="/equipements/<?= (int) $eq['id'] ?>">Voir</a></td>
             </tr>
           <?php endforeach; ?>
         </tbody>
