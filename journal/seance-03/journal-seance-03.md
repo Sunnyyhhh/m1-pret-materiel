@@ -71,6 +71,7 @@ Actuellement, on ecrit la logique par rapport a une lien une seule fois grace a 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
 > Réponse :
+Ils ne doivent pas etre accessibles via le navigateur, il faut les proteger et garder le fait que le seul point d'entree de l'application est /public/index.php
 
 ---
 
@@ -92,10 +93,10 @@ Actuellement, on ecrit la logique par rapport a une lien une seule fois grace a 
 
 ## 4. Expérience de la partie 5 : exposer la base
 
-- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** :
-- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** :
-- **Explication du risque** :
-- **Règle d'architecture retenue** :
+- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** : http://localhost:8000/pret.sqlite code 200, le fichier se telecharge tout seul
+- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** : 404 pour les trois
+- **Explication du risque** : n'importe qui connait l'adresse peut telecharger toute la base, avec les noms et les emails des emprunteurs, sans mot de passe
+- **Règle d'architecture retenue** : ne mettre dans `public/` que ce que tout le monde peut voir (index.php, css, js). La base, la configuration et les mots de passe restent en dehors
 
 ---
 
