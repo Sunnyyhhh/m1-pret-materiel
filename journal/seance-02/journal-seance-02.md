@@ -36,7 +36,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 11h30 | 3 | Ajout metier emprunt + tests| verification integrite formulaire | utilisation de $_SERVER['REQUEST_METHOD'] === 'POST' + conditions |
 | 12h00 | 4 | Modification de la page detail (+ de precisions metier) | - | - |
 | 13h00| 5 | Inclusion header et footer | -  | -  |
-| | 6 | | | |
+| 14h00 | 6 | Tests securite A et B | -  |  - |
 | | 7 | | | |
 
 ### Questions posées par le TP
@@ -68,8 +68,9 @@ Si on oublie ou si on se trompe de nom, on a une erreur ou un mauvais titre.
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
-> Réponse :
-
+> Réponse : Une requete preparee ne suffit pas a assurer la securite de l'application et ces deux methodes ne sont pas interchangeables car chacune a sa fonction 
+preparation requete -> eviter injection SQL
+echappement HTML -> eviter injection XSS
 ---
 
 ## 3. Tests du formulaire (partie 3)
@@ -89,19 +90,29 @@ Si on oublie ou si on se trompe de nom, on a une erreur ou un mauvais titre.
 
 ### Expérience A : injection SQL
 
-- **Requête avec concaténation** (copiez la ligne de code) :
-- **Recherche normale** (valeur saisie et résultat) :
-- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication :
+- **Requête avec concaténation** (copiez la ligne de code) :     $sql = "SELECT * FROM equipements WHERE designation LIKE '%$q%' ORDER BY reference";
+
+- **Recherche normale** (valeur saisie et résultat) : cam - camera ...
+- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication : 
+Requete obtenue : "SELECT * FROM equipements WHERE designation LIKE 'or '1'=1' ORDER BY reference"
+
+La liste de tous les equipements est affichee car la condition  OR '1'='1 est toujours vraie . Ceci est du a la concatenation de la requete
 - **Correction appliquée** (copiez la ligne de code) :
-- **Résultat après correction** :
+Securiser la requete en la preparant et supprimant la concatenation : 
+$q = $_GET['q'] ?? '';
+    $sql = $pdo->prepare("SELECT * FROM equipements WHERE designation LIKE ? ORDER BY reference");
+    $sql->execute(["%$q%"]);
+    $equipements = $sql->fetchAll();
+- **Résultat après correction** : 
+Apres correction, le test avec OR '1'='1 ne retourne plus aucun equipement.
 
 ### Expérience B : faille XSS
 
-- **Ligne de code sans échappement** :
-- **Valeur enregistrée** :
-- **Comportement observé dans la page** :
-- **Explication** :
-- **Correction appliquée et résultat** :
+- **Ligne de code sans échappement** :             <li><?= $histo['emprunteur'] ?>· <?= e($histo['date_sortie'])?> <?php if($histo['date_retour_effective']) {?>→ <?= e($histo['date_retour_effective'])?><?php }?></li>
+- **Valeur enregistrée** : le nom de la personne qui emprunte est null + les autres valeurs sont mises en base 
+- **Comportement observé dans la page** : - changement de statut vers prete , affichage d'une alerte XSS
+- **Explication** : un script javascript a pu etre injecte au code car le code n est pas echappe et n'a donc pas traite la partie <script> comme etant du simple html mais a vraiment execute le code
+- **Correction appliquée et résultat** : Retour vers echappement pour l'affichage - le script injecter devient un html futile
 
 ---
 

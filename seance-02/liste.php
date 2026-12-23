@@ -2,7 +2,11 @@
     require __DIR__ . '/inc/db.php';
 
     $pdo = connecter();
-    $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+
+    $q = $_GET['q'] ?? '';
+    $sql = $pdo->prepare("SELECT * FROM equipements WHERE designation LIKE ? ORDER BY reference");
+    $sql->execute(["%$q%"]);
+    $equipements = $sql->fetchAll();
 
     $couleurs = ['Disponible' => 'success', 'En panne' => 'danger', 'Prêté' => 'warning']
 ?>
@@ -11,6 +15,11 @@
       $page = 'liste';
       include __DIR__ . '/inc/header.php';
     ?>
+
+    <form method="get" class="d-flex gap-2 my-3">
+      <input type="text" name="q" class="form-control" value="<?= e($q) ?>" placeholder="Désignation" aria-label="Rechercher une désignation">
+      <button type="submit" class="btn btn-primary">Rechercher</button>
+    </form>
 
     <div class="border rounded-3 overflow-auto">
         <table class="table table-striped table-hover">
