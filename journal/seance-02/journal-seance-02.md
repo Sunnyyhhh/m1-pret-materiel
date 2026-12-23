@@ -35,7 +35,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 09h00 | 2 | Modification de la liste statique en liste dynamique | Oubli des fonctions d'appels et modeles d'appel de requetes| Documentation IA |
 | 11h30 | 3 | Ajout metier emprunt + tests| verification integrite formulaire | utilisation de $_SERVER['REQUEST_METHOD'] === 'POST' + conditions |
 | 12h00 | 4 | Modification de la page detail (+ de precisions metier) | - | - |
-| | 5 | | | |
+| 13h00| 5 | Inclusion header et footer | -  | -  |
 | | 6 | | | |
 | | 7 | | | |
 
@@ -61,7 +61,10 @@ Dans mon application, il serait quand meme bloque car l'equipement est deja « P
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
-> Réponse :
+> Réponse : Avant la factorisation, 46 lignes de mes fichiers etaient identiques. `include` et `require` inserent tous les deux un fichier.
+Si le fichier n'existe pas, `include` affiche un avertissement et la page continue, alors que `require` arrete la page.
+Le partage de variables est fragile car `header.php` a besoin de `$titre` et `$page`, mais c'est a chaque page de les definir avant.
+Si on oublie ou si on se trompe de nom, on a une erreur ou un mauvais titre.
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
