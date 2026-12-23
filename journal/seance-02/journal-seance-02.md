@@ -8,8 +8,8 @@
 | **Durée réelle** | |
 | **Dépôt public** | https://github.com/Sunnyyhhh/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
-| **Dernier commit** | |
-| **Système et version de PHP** |  |
+| **Dernier commit** | commit refonte seance-02 partie 7|
+| **Système et version de PHP** | Windows - php PHP 8.6.1 |
 
 ---
 
