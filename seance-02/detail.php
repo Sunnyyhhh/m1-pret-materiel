@@ -7,13 +7,24 @@
     $equipementsDispo = $pdo->query("SELECT * FROM equipements WHERE etat = 'Disponible'")->fetchAll();
 
     //recuperer l'id preselectionne
-    $id = $_GET['id'];
-
+    $id = filter_var($_GET['id'] ?? '', FILTER_VALIDATE_INT);
+    
     //charger donnees sur cet element
-    $equipementSelectionne = $pdo->query("SELECT * FROM equipements WHERE id = $id")-> fetchAll();
+    $rqt = $pdo->prepare("SELECT * FROM equipements WHERE id = ?");
+    $rqt->execute([$id]);
+    $equipementSelectionne = $rqt->fetchAll();
 
+    if (empty($equipementSelectionne)) {
+        http_response_code(404);
+        exit('Equipement introuvable <a href="liste.php">Retour à la liste</a>');
+    }
     //couleurs piles
-    $couleurs = ['Disponible' => 'success', 'En panne' => 'danger', 'Prêté' => 'warning']
+    $couleurs = ['Disponible' => 'success', 'En panne' => 'danger', 'Prêté' => 'warning'];
+
+    //historique des prets concernant un materiel
+    $rqst = $pdo->prepare("SELECT *FROM prets where equipement_id = ? order by date_sortie desc");
+    $rqst->execute([$id]);
+    $historique = $rqst->fetchAll();
 
 ?>
 <!DOCTYPE html>
@@ -64,14 +75,24 @@
           <div><span class="badge rounded-pill text-bg-<?= e($couleurs[$equipementSelectionne[0]['etat']])?>"><?= e($equipementSelectionne[0]['etat'])?></span></div>
         </div>
         <p>Salle B12 · acheté en 2023</p>
-        <a href="formulaire.php?equipement=<?php echo $id ?>" class="btn btn-primary">Emprunter</a>
+        <?php if($equipementSelectionne[0]['etat'] === 'Disponible') {?>
+          <a href="formulaire.php?equipement=<?php echo $id ?>" class="btn btn-primary">Emprunter</a>
+        <?php }?>
       </div>
     </div>
     <h3>Historique des prêts</h3>
-    <ul>
-      <li>Rakoto · 12/11 → 14/11</li>
-      <li>Rasoa · 03/11 → 05/11</li>
-    </ul>
+    <div>
+      <?php if(!empty($historique)) {?>
+        <ul>
+          <?php foreach($historique as $histo) {?>
+            <li><?= e($histo['emprunteur']) ?>· <?= e($histo['date_sortie'])?> <?php if($histo['date_retour_effective']) {?>→ <?= e($histo['date_retour_effective'])?><?php }?></li>
+          <?php }?>
+        </ul>
+      <?php }?>
+      <?php if(empty($historique)){?>
+        <p>Aucun historique pour l'emprunt de ce materiel</p>
+      <?php }?>
+    </div>
   </div>
 
     <footer class="border-top text-center text-body-secondary py-3">

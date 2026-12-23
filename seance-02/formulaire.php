@@ -55,7 +55,7 @@
               throw $ex;
           }
 
-          header('Location: liste.php');
+          header("Location: detail.php?id=$idChoisi");
           exit;
       }
   }

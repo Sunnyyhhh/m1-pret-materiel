@@ -34,7 +34,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 08h00 | 1 | Ajout de la partie preparation pour seance 2 - Refonte seance 2 apres brouillon - creation base de donnees | Completer les pages de connexion a la base | demande aide IA pour completer |
 | 09h00 | 2 | Modification de la liste statique en liste dynamique | Oubli des fonctions d'appels et modeles d'appel de requetes| Documentation IA |
 | 11h30 | 3 | Ajout metier emprunt + tests| verification integrite formulaire | utilisation de $_SERVER['REQUEST_METHOD'] === 'POST' + conditions |
-| | 4 | | | |
+| 12h00 | 4 | Modification de la page detail (+ de precisions metier) | - | - |
 | | 5 | | | |
 | | 6 | | | |
 | | 7 | | | |
@@ -73,12 +73,12 @@ Dans mon application, il serait quand meme bloque car l'equipement est deja « P
 
 | Test | Résultat observé | Conforme au cahier des charges ? |
 |---|---|---|
-| Formulaire vide | | |
+| Formulaire vide | Erreur - obligation remplir les champs| Oui |
 | E-mail invalide | | |
-| Retour antérieur à la sortie | | |
-| Prêt valide : prêt enregistré, état de l'équipement modifié | | |
-| Actualisation (F5) après enregistrement | | |
-| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | | |
+| Retour antérieur à la sortie | Pas d'enregistrement, demande d'une date valide| Oui |
+| Prêt valide : prêt enregistré, état de l'équipement modifié | Changement etat de l'equipement - enregistrement pret | Oui |
+| Actualisation (F5) après enregistrement | Pas de demande d'une action double| Oui |
+| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | Refus d'enregistrement | Oui |
 
 ---
 
