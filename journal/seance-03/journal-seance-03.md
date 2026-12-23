@@ -40,7 +40,7 @@ On peut observer que la methode reste GET pour les tests effectues dans le navig
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 17h00| 1 | Point d'entree unique de l'application | configuration fichiers | demander de faire des trous et donner des indices sur les demarches par une IA|
-| | 2 | | | |
+| 18h00| 2 | Routage generalise| fonctions actions | redaction fonction simple avec echo |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -56,7 +56,11 @@ public/ est passe racine du serveur car le fichier index.php s'y trouve mais aus
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
-> Réponse :
+> Réponse : 
+... deballe le tableau, chaque case devient un parametre de la fonction
+On distingue 404 et 405 pour reconnaitre plus facilement les erreurs et les traiter comme il se doit . Ca peut aussi etre utilise pour reperer d'eventuelles attaques de securites par exemple. 
+404 est pour indique qu'un lien / chemin n'existe pas et 405 veut dire que le lien existe bien mais que la methode utilisee pour l'appeler est fausse (ex : get au lieux de post)
+On convertit justement les parametres en entier pour eviter une injection XSS potentielle mais aussi parce que la fonction a explicitement besoin d'un entier comme argument
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 

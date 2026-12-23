@@ -2,6 +2,8 @@
 require __DIR__ . '/../src/config.php';
 require __DIR__ . '/../src/helpers.php';
 require __DIR__ . '/../src/db.php';
+require __DIR__ . '/../src/router.php';
+require __DIR__ . '/../src/actions.php';
 
 header('Content-Type: text/plain; charset=UTF-8');
 
@@ -12,3 +14,8 @@ echo 'Requête  : ' . ($_SERVER['QUERY_STRING'] ?? '') . "\n";
 
 var_dump(connecter() === connecter());
 echo e(chemin_courant());
+
+$routes = require __DIR__ . '/../src/routes.php';
+//var_dump($routes);
+
+repartir($_SERVER['REQUEST_METHOD'], chemin_courant(), $routes);
