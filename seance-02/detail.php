@@ -53,7 +53,16 @@
       <?php if(!empty($historique)) {?>
         <ul>
           <?php foreach($historique as $histo) {?>
-            <li><?= e($histo['emprunteur']) ?>· <?= e($histo['date_sortie'])?> <?php if($histo['date_retour_effective']) {?>→ <?= e($histo['date_retour_effective'])?><?php }?></li>
+            <li>
+              <p><?= e($histo['emprunteur']) ?>· <?= e($histo['date_sortie'])?><?php if($histo['date_retour_effective']) {?>→ <?= e($histo['date_retour_effective'])?><?php }?>
+                <?php if($histo['date_retour_effective'] === null){?>
+                    <form action = "retour.php" method="post">
+                      <input type="hidden" value="<?= e($histo['id']) ?>" name="id">
+                      <button class="btn btn-primary">Enregistrer retour</button>
+                    </form>
+                <?php }?>
+              </p>
+            </li>
           <?php }?>
         </ul>
       <?php }?>

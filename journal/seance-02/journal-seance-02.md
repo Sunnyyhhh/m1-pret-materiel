@@ -37,7 +37,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 12h00 | 4 | Modification de la page detail (+ de precisions metier) | - | - |
 | 13h00| 5 | Inclusion header et footer | -  | -  |
 | 14h00 | 6 | Tests securite A et B | -  |  - |
-| | 7 | | | |
+| 15h00 | 7 | Defi A | | |
 
 ### Questions posées par le TP
 
@@ -156,10 +156,13 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-02/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : A
+- **Démarche suivie** : 
+Ajout de bouton rendre si pas encore de date_retour_effective
+Ajout de la logique de retour dans page retour.php
+Ajout de formulaire de retour avec seulement la date dans retour.php
+- **Résultat** (captures dans `journal/seance-02/captures/`) : Fait
+- **Limites constatées** : le retour de plusieurs equipements en meme temps devrait etre faisable
 
 ---
 
@@ -167,59 +170,61 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 **1. Différence entre GET et POST, avec un usage de chacun dans l'application**
 
-> 
+> GET envoi les donnees via URL et affichee dans le lien directement.
+POST envoie les donnees sans afficher ces dernieres dans l'url
+GET est utilise pour faire la recherche dans la liste par exemple tandis que POST est utilise pour soumettre les formulaires.
 
 **2. Pourquoi une requête préparée plutôt qu'une concaténation ?**
 
-> 
+> Pour eviter de subir une attaque SQL , assurer plus de securite a l'application et eviter les fuites de donnees 
 
 **3. Rôle de `htmlspecialchars`, et faille évitée**
 
-> 
+> htmlspecialchars permet d'echapper les affichages dans le front et evite l'attaque XSS ou injection de script
 
 **4. Pourquoi rediriger après un POST réussi ?**
 
-> 
+> Pour eviter de faire la meme action 2 fois de suite => fausser les donnees
 
 **5. Différence entre `include` et `require`**
 
-> 
+> require est essentiel et la page ne fonctionne pas sans l'utilisation / oubli tandis que include permet quand meme a la page de marcher mais n'affiche juste pas ce qui lui concerne. Tous les deux permettent d'importer des fichiers + faire affichage 
 
 **6. Deux défauts de l'organisation actuelle du code (une page, un fichier)**
 
-> 
+> Les logiques metiers se repetent et sont directement faits en haut de page, possibilite de repetition de code dans detail et retour on fetch les donnees sur l'equipement specifique
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
+- **Une notion maintenant claire** : Notion de securite contre les injections, traitement formulaires et utilisation GET/POST
+- **Une notion encore floue** : Connexion POO
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Part du travail assistée par l'IA** (estimation en %) : 20%
 - **Trois répétitions ou défauts repérés dans mon code actuel** (pour la séance 3) :
-  1.
-  2.
-  3.
+  1. Repetition de code
+  2. Code logique php au milieu d'html
+  3. Page dediee au retour or que c'est juste la date qu'on fournit -> possibilite de modal
 - **Question à poser en début de séance 3** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☐ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☐ |
-| Requêtes préparées | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☐ | ☐ |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☒ |
+| Connexion et requêtes avec PDO | ☐ | ☒ | ☐ | ☐ |
+| Requêtes préparées | ☐ | ☐ | ☐ | ☒ |
+| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☒ |
+| Échappement et failles XSS | ☐ | ☐ | ☐ | ☒ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base sans erreur
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-02/` du dépôt public
-- [ ] Captures dans `journal/seance-02/captures/`
-- [ ] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
-- [ ] Tag `seance-02` créé et poussé
+- [x] `php init.php` recrée la base sans erreur
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-02/` du dépôt public
+- [x] Captures dans `journal/seance-02/captures/`
+- [x] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
+- [x] Tag `seance-02` créé et poussé
