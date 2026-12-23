@@ -78,15 +78,15 @@ Actuellement, on ecrit la logique par rapport a une lien une seule fois grace a 
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `GET /` | | |
-| `GET /equipements/` | | |
-| `GET /equipements/3?q=x` | | |
-| `GET /equipements/999` | | |
-| `GET /equipements/abc` | | |
-| `POST /equipements` | | |
-| `GET /prets/3/retour` | | |
-| `POST /prets/3/retour` (prêt déjà rendu) | | |
-| `GET /index.php` | | |
+| `GET /` | 200 | Oui, la page d'accueil s'affiche |
+| `GET /equipements/` | 200 | Oui, `rtrim` enleve le `/` de la fin |
+| `GET /equipements/3?q=x` | 200 | Oui, `?q=x` ne fait pas partie du chemin |
+| `GET /equipements/999` | 404 | Oui, l'equipement n'existe pas dans la base |
+| `GET /equipements/abc` | 404 | Oui, `abc` n'est pas un nombre, aucune route ne correspond |
+| `POST /equipements` | 405 | Oui, l'adresse existe mais seulement en GET |
+| `GET /prets/3/retour` | 405 | Oui, l'adresse existe mais seulement en POST |
+| `POST /prets/3/retour` (prêt déjà rendu) | 404 | Oui, teste avec le pret 1 qui est deja rendu dans ma base |
+| `GET /index.php` | 404 | Oui, aucune route ne correspond a `/index.php` |
 
 ---
 
