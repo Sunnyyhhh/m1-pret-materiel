@@ -18,6 +18,12 @@ class Controller
         require RACINE . '/app/Views/layout.php';      
     }
 
+    protected function json(array $donnees): void
+    {
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode($donnees, JSON_UNESCAPED_UNICODE);
+    }
+
     protected function rediriger(string $chemin): void
     {
         header('Location: ' . url($chemin));

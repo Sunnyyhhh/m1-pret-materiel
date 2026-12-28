@@ -25,4 +25,8 @@ class EquipementController extends Controller
 
         $this->vue('detail',['equipementSelectionne'=>[$equipement],'historique'=>$historique_pret,'id'=>$id,'couleurs' => ['Disponible' => 'success', 'En panne' => 'danger', 'Prêté' => 'warning']],'Details');
     }
+    public function api(): void
+    {
+        $this->json(Equipement::tous($this->requete->get('q')));
+    }
 }

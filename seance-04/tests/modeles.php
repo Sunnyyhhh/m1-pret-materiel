@@ -13,24 +13,25 @@ Database::connexion()->exec(file_get_contents(__DIR__ . '/../schema.sql'));
 $total = 0;
 $echecs = 0;
 
-function verifier(string $nom, bool $condition): void
+function verifier(bool $condition, string $message): void
 {
     global $total, $echecs;
     $total++;
 
     if ($condition) {
-        echo "OK     $nom\n";
+        echo "OK     $message\n";
     } else {
         $echecs++;
-        echo "ECHEC  $nom\n";
+        echo "ÉCHEC  $message\n";
     }
 }
 
-verifier('La liste contient 4 équipements', count(Equipement::tous()) === 4);
-verifier('Équipement 2 non disponible', Equipement::estDisponible(2) === false);
-verifier('Équipement 999 introuvable', Equipement::trouver(999) === false);
-verifier('La recherche Rasp trouve 1 équipement', count(Equipement::tous('Rasp')) === 1);
-verifier('2 équipements disponibles', count(Equipement::disponibles()) === 2);
+verifier(count(Equipement::tous()) === 4, 'La liste contient 4 équipements');
+verifier(count(Equipement::tous('Rasp')) === 1, 'La recherche Rasp trouve 1 équipement');
+verifier(Equipement::trouver(1)['reference'] === 'VP-001', 'Équipement 1 trouvé');
+verifier(Equipement::trouver(999) === false, 'Équipement 999 introuvable');
+verifier(count(Equipement::disponibles()) === 2, '2 équipements disponibles');
+verifier(Equipement::estDisponible(2) === false, 'Équipement 2 non disponible');
 
 $valeurs = [
     'emprunteur' => 'Test',
@@ -40,23 +41,26 @@ $valeurs = [
     'remarques' => '',
     'equipement' => '1',
 ];
-
-verifier('Un prêt correct est accepté', Pret::valider($valeurs) === []);
+verifier(Pret::valider($valeurs) === [], 'Un prêt correct est accepté');
 
 $mauvaisEmail = $valeurs;
 $mauvaisEmail['email'] = 'toto';
-verifier('Un e-mail faux est refusé', count(Pret::valider($mauvaisEmail)) === 1);
+verifier(count(Pret::valider($mauvaisEmail)) === 1, 'Un e-mail faux est refusé');
 
 $dejaPrete = $valeurs;
 $dejaPrete['equipement'] = '2';
-verifier('Un équipement déjà prêté est refusé', count(Pret::valider($dejaPrete)) === 1);
+verifier(count(Pret::valider($dejaPrete)) === 1, 'Un équipement déjà prêté est refusé');
+
+$tropLong = $valeurs;
+$tropLong['date_retour'] = '2027-01-24';
+verifier(count(Pret::valider($tropLong)) === 1, 'Un prêt de 20 jours est refusé');
 
 Pret::enregistrer($valeurs);
-verifier('Après le prêt, l\'équipement 1 est prêté', Equipement::estDisponible(1) === false);
+verifier(Equipement::estDisponible(1) === false, 'Après le prêt, l\'équipement 1 est prêté');
 
 $pret = Pret::deEquipement(1)[0];
 Pret::rendre($pret['id'], '2027-01-08');
-verifier('Après le retour, il est disponible', Equipement::estDisponible(1) === true);
+verifier(Equipement::estDisponible(1) === true, 'Après le retour, il est disponible');
 
 echo "\n" . ($total - $echecs) . " / $total réussies\n";
 exit($echecs === 0 ? 0 : 1);

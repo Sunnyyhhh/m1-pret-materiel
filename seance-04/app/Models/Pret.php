@@ -57,6 +57,8 @@ class Pret
             $erreurs[] = 'Les deux dates sont obligatoires.';
         } elseif ($dateRetour < $dateSortie) {
             $erreurs[] = 'Le retour ne peut pas être avant la sortie.';
+        } elseif (strtotime($dateRetour) > strtotime("$dateSortie +14 days")) {
+            $erreurs[] = 'Un prêt ne peut pas dépasser 14 jours.';
         }
 
         return $erreurs;
