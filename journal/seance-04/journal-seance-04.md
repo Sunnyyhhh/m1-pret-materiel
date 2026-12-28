@@ -34,7 +34,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 9h50| 1 | Redaction de la classe et fonctions equipements | Recherche sur la fonction tous() | Adaptation de la requete vers la recherche %qqch% |
-| | 2 | | | |
+|10h45 | 2 | Affichage des 4 equipements via print_r + appel fonctions| Correction structure par rapport a seance 03| Recopier les elements perdus|
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -53,6 +53,8 @@ meme et n'a donc pas besoin d'etre initialisee a chaque fois.
 **Partie 2 : quand PHP appelle-t-il la fonction du chargeur ? Que se passe-t-il si le nom du fichier ne correspond pas au nom de la classe ?**
 
 > Réponse :
+Le chargeur est appele par PHP quand PHP rencontre une classe qu'il ne connait pas. Apres il ne fait plus d'appel car il connait la classe. 
+Si le nom de fichier ne correspond pas au nom de classe, une erreur en sortirait comme quoi la classe n'a pas ete trouvee.
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
