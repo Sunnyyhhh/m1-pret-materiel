@@ -65,7 +65,10 @@ Ces regles metier sont d'autant plus utilises pour n'importe quelle creation ou 
 
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
-> Réponse :
+> Réponse : 
+Les controlleurs, modeles et vues ne peuvent etre testes ainsi car on a directement appele les modeles sans passer par une page.
+
+
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
