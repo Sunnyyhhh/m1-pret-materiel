@@ -59,6 +59,9 @@ Si le nom de fichier ne correspond pas au nom de classe, une erreur en sortirait
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
 > Réponse :
+`erreur()` est publique car router l'utilise aussi et donc a besoin de l'appeler. 
+La validation regroupee dans un modele permet de pouvoir modifier les regles metier plus facilement si un jour le souhait se presentait.
+Ces regles metier sont d'autant plus utilises pour n'importe quelle creation ou execution par exemple.
 
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
@@ -75,11 +78,10 @@ Si le nom de fichier ne correspond pas au nom de classe, une erreur en sortirait
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
 | Nombre de vérifications écrites et nombre réussies | | |
-| `grep -rn "Database" app/Controllers app/Views` | | |
-| `grep -rnE "echo|<html|<div" app/Models` | | |
-| `grep -rnE "\$_GET|\$_POST" app/Models app/Views` | | |
-| Routes de la séance 3 conservées (codes 200, 404, 405, 302) | | |
-
+| `grep -rn "Database" app/Controllers app/Views` | Rien ne s'affiche (lancé avec `Select-String` sous PowerShell) | Oui |
+| `grep -rnE "echo\|<html\|<div" app/Models` | Rien ne s'affiche | Oui |
+| `grep -rnE "\$_GET\|\$_POST" app/Models app/Views` | Rien ne s'affiche | Oui |
+| Routes de la séance 3 conservées (codes 200, 404, 405, 302) | 9 requetes curl sur 9 avec le code attendu (200, 404, 405). Redirections apres un pret et un retour vues dans le navigateur, code 302 pas encore verifie avec curl | Oui pour 200, 404 et 405 |
 ---
 
 ## 4. Expérience A de la partie 5 : modifier une règle de gestion
