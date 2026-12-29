@@ -27,6 +27,7 @@ class EquipementController
     }
     public function api(): void
     {
-        $this->json(Equipement::tous($this->requete->get('q')));
+        $q = trim((string) (Flight::request()->query->q ?? ''));
+        Flight::json(Equipement::tous($q));
     }
 }
