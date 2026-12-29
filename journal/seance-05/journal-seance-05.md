@@ -59,11 +59,15 @@ Si une methode controleur declare un parametre `int $id`, une erreur se produira
 
 **Partie 4 : quelle conclusion tirez-vous du tableau de comparaison : fonctions prises en charge par le micro-framework, et éléments restant à votre charge ?**
 
-> Réponse :
+> Réponse : - Conclusion 
+Flight permet de generaliser et rendre le code plus leger et mieux comprehensible. Il prend notamment en charge, les requetes, le routage, la gestion des reponses, ainsi que la redirection et le chargement de classes.
+Ce qui reste a ma charge concerne les controleurs, classes principales comme les modeles , redaction des vues.
 
 **Partie 5 : quelle différence de comportement avec votre routeur de la séance 4 ? Qu'apporte la lecture du code source par rapport à la documentation ?**
 
-> Réponse :
+> Réponse : Mon routeur affichait le 405 dans ma mise en page avec `erreur()`. Flight renvoie juste un texte simple, mais il ajoute l'en-tete `Allow` avec les methodes autorisees.
+Mon routeur convertissait l'id en nombre, alors que Flight le donne en texte. Pour la redirection, j'avais 302 et Flight utilise 303.
+Lire le code source permet de voir exactement ce qui se passe et ou, par exemple la valeur 303 par defaut dans `_redirect`. La documentation explique surtout comment utiliser les fonctions, pas toujours ce qu'elles font a l'interieur.
 
 ---
 
@@ -93,14 +97,12 @@ Si une methode controleur declare un parametre `int $id`, une erreur se produira
 | Redirection | Utilisation rediriger dans controller fonction explicite | Utilisation de `Flight::redirect` de Flight | 4 |
 | Chargement des classes | `app/autoload.php`, avec `spl_autoload_register` | `vendor/autoload.php` de Composer, règle PSR-4 dans `composer.json` | 10 |
 
-- Conclusion 
-Flight permet de generaliser et rendre le code plus leger et mieux comprehensible. Il prend notamment en charge, les requetes, le routage, la gestion des reponses, ainsi que la redirection et le chargement de classes.
-Ce qui reste a ma charge concerne les controleurs, classes principales comme les modeles , redaction des vues.
-## 5. Expérience de la partie 5 : lire le code de Flight
 
-- **Fichier et ligne où `@id:[0-9]+` devient une expression régulière** :
-- **Code obtenu pour `GET /prets/3/retour` et endroit du code source qui le décide** :
-- **Code de redirection par défaut de Flight, comparé à celui de la séance 4** :
+## 5. Expérience de la partie 5 : lire le code de Flight
+vendor/flightphp/core/flight/net/Router.php et Route.php
+- **Fichier et ligne où `@id:[0-9]+` devient une expression régulière** : matchUrl dans Route.php
+- **Code obtenu pour `GET /prets/3/retour` et endroit du code source qui le décide** : erreur 405 Method not allowed - fonction route dans Router.php
+- **Code de redirection par défaut de Flight, comparé à celui de la séance 4** : methode _redirect dans Engine.php 
 
 ---
 
