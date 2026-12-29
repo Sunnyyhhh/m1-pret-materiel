@@ -30,4 +30,17 @@ class EquipementController
         $q = trim((string) (Flight::request()->query->q ?? ''));
         Flight::json(Equipement::tous($q));
     }
+   
+    public function apiDetail(string $id): void
+    {
+        $id = (int) $id;
+        $equipement = Equipement::trouver($id);
+
+        if(empty($equipement)){
+            Flight::json(['message' => 'Identifiant inconnu / equipement non trouve'], 404);
+            return;
+        }
+
+        Flight::json($equipement);
+    }
 }
