@@ -35,8 +35,8 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
-| | 2 | | | |
+| 13h44 | 1 (fin 15h13) | Installation de Flight avec Composer, `autoload` PSR-4 dans `composer.json`, suppression de `app/autoload.php` | Composer bloque : extensions `openssl` et `curl` desactivees | Activation dans `php.ini`, puis `composer require` relance |
+| 15h27 | 2 (fin 16h09) | `Flight::start()`, 3 routes, `afficher()` et `erreur()`, `AccueilController` et `EquipementController` sans heritage | Erreurs 500 : constructeur de l'ancien `Controller`, `$chemin` non definie, `int $id` | `flight.debug` pour voir le message, puis correction une par une |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -54,6 +54,8 @@ Elle est versionnee pour avoir les memes versions d'utilitaires utilises pour to
 **Partie 2 : qui crée l'objet contrôleur : votre code ou Flight ? Que se passe-t-il si une méthode de contrôleur déclare un paramètre `int $id` ? Notez le message d'erreur exact et son explication.**
 
 > Réponse :
+L'objet controleur est cree par Flight
+Si une methode controleur declare un parametre `int $id`, une erreur se produira alors sans cast car Flight lit directement les elements dans une URL en etant des chaines de caracteres (string)
 
 **Partie 4 : quelle conclusion tirez-vous du tableau de comparaison : fonctions prises en charge par le micro-framework, et éléments restant à votre charge ?**
 
@@ -69,10 +71,10 @@ Elle est versionnee pour avoir les memes versions d'utilitaires utilises pour to
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `GET /` | | |
-| `GET /equipements/2` | | |
-| `GET /equipements/abc` | | |
-| `GET /equipements/999` | | |
+| `GET /` | Redirection vers la page d'accueil avec menu| Oui |
+| `GET /equipements/2` | Erreur quand l'argument est (int $id) - Redirection vers la fiche quand argument est (string $id) | - |
+| `GET /equipements/abc` | Erreur 404 | Non |
+| `GET /equipements/999` | Erreur 500 | Oui |
 | `POST /prets/nouveau` avec des données invalides | | |
 | `POST /prets/nouveau` avec des données valides (code de redirection) | | |
 | `GET /prets/3/retour` (route déclarée en POST seulement) | | |

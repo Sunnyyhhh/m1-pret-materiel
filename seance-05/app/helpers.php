@@ -14,3 +14,17 @@ function url(string $chemin): string
 {
     return $chemin;
 }
+
+function afficher(string $gabarit, array $donnees, string $titre): void
+{
+    Flight::render($gabarit, $donnees, 'contenu');
+    Flight::render('layout', ['titre' => $titre, 'flash' => null]);
+}
+
+function erreur(int $code, string $message): void
+{
+    Flight::response()->status($code);
+    afficher('erreur', ['message' => $message], "Erreur $code");
+    Flight::response()->send();
+    exit;
+}

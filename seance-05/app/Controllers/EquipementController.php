@@ -1,29 +1,29 @@
 <?php
 namespace App\Controllers;
-use App\Core\Controller;
 use App\Models\Equipement;
 use App\Models\Pret;
+use Flight;
 
-class EquipementController extends Controller
+class EquipementController
 {
     public function liste(): void {
-        $q = $this->requete->get('q');
+        $q = trim((string) (Flight::request()->query->q ?? ''));
         $stmt = Equipement::tous($q);
-        $this->vue('liste', ['equipements' => $stmt,'q' => $q,'couleurs' => ['Disponible' => 'success', 'En panne' => 'danger', 'Prêté' => 'warning'],], 'Équipements');
+        afficher('liste', ['equipements' => $stmt,'q' => $q,'couleurs' => ['Disponible' => 'success', 'En panne' => 'danger', 'Prêté' => 'warning'],], 'Équipements');
     }
 
-    public function detail(int $id): void 
+    public function detail(string $id): void 
     {
         $equipement = Equipement::trouver($id);
 
         if(empty($equipement)){
-            $this->erreur(404,'Equipement introuvable');
+            erreur(404,'Equipement introuvable');
             return;
         }
 
         $historique_pret = Pret::deEquipement($id);
 
-        $this->vue('detail',['equipementSelectionne'=>[$equipement],'historique'=>$historique_pret,'id'=>$id,'couleurs' => ['Disponible' => 'success', 'En panne' => 'danger', 'Prêté' => 'warning']],'Details');
+        afficher('detail',['equipementSelectionne'=>[$equipement],'historique'=>$historique_pret,'id'=>$id,'couleurs' => ['Disponible' => 'success', 'En panne' => 'danger', 'Prêté' => 'warning']],'Details');
     }
     public function api(): void
     {

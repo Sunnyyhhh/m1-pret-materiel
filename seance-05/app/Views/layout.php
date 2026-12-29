@@ -1,4 +1,4 @@
-<?php $page = ''; ?>
+<?php $chemin = chemin_courant(); ?>
 <!DOCTYPE html>
 <html lang="fr" data-bs-theme="dark">
 <head>
