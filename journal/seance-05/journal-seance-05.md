@@ -78,11 +78,25 @@ Si une methode controleur declare un parametre `int $id`, une erreur se produira
 | `POST /prets/nouveau` avec des données invalides | | |
 | `POST /prets/nouveau` avec des données valides (code de redirection) | | |
 | `GET /prets/3/retour` (route déclarée en POST seulement) | | |
-| `php tests/modeles.php` | | |
+| `php tests/modeles.php` | 12/12 tests effectues | Oui |
 
 ---
 
-## 4. Expérience de la partie 5 : lire le code de Flight
+| Fonction | Séance 4 (code écrit par moi) | Séance 5 (Flight) | Lignes supprimées (estimation) |
+|---|---|---|---|
+| Lecture de la méthode et du chemin | `methode()` et `chemin()` dans `Request.php` | Fait par `Flight::start()`, chemin avec `Flight::request()->url` | 10 |
+| Correspondance des routes | `repartir()` dans `Router.php`, avec `preg_match` | `Flight::route('GET /equipements', ...)` | 25 |
+| Paramètres d'URL | `(\d+)` dans le motif, converti en nombre par le routeur avec `intval` | `@id:[0-9]+` dans la route, reçu en texte et converti dans le contrôleur avec `(int)` | 3 |
+| Lecture de GET et POST | `get()` et `post()` dans `Request.php`, avec `$_GET` et `$_POST` | `Flight::request()->query` et `Flight::request()->data` | 8 |
+| Rendu des vues | `vue()` dans `Controller.php`, avec `extract`, `ob_start()` et `require` | `Flight::render()` deux fois, dans `afficher()` | 5 |
+| Réponses 404 et 405 | Décidées à la fin de `Router.php`, puis `$this->erreur(code, message)` | 404 avec `Flight::map('notFound', ...)` et `erreur()`, 405 renvoyé directement par Flight | 6 |
+| Redirection | Utilisation rediriger dans controller fonction explicite | Utilisation de `Flight::redirect` de Flight | 4 |
+| Chargement des classes | `app/autoload.php`, avec `spl_autoload_register` | `vendor/autoload.php` de Composer, règle PSR-4 dans `composer.json` | 10 |
+
+- Conclusion 
+Flight permet de generaliser et rendre le code plus leger et mieux comprehensible. Il prend notamment en charge, les requetes, le routage, la gestion des reponses, ainsi que la redirection et le chargement de classes.
+Ce qui reste a ma charge concerne les controleurs, classes principales comme les modeles , redaction des vues.
+## 5. Expérience de la partie 5 : lire le code de Flight
 
 - **Fichier et ligne où `@id:[0-9]+` devient une expression régulière** :
 - **Code obtenu pour `GET /prets/3/retour` et endroit du code source qui le décide** :
@@ -90,7 +104,7 @@ Si une methode controleur declare un parametre `int $id`, une erreur se produira
 
 ---
 
-## 5. Journal IA
+## 6. Journal IA
 
 Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » et passez à la section suivante.
 
@@ -118,7 +132,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ---
 
-## 6. Erreurs et corrections
+## 7. Erreurs et corrections
 
 Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
@@ -128,7 +142,7 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ---
 
-## 7. Défi de niveau 3 (si réalisé)
+## 8. Défi de niveau 3 (si réalisé)
 
 - **Défi choisi** (A, B, C ou D) :
 - **Démarche suivie** :
@@ -137,7 +151,7 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ---
 
-## 8. Auto-évaluation finale (sans IA, de mémoire)
+## 9. Auto-évaluation finale (sans IA, de mémoire)
 
 **1. Apport de Composer à un projet PHP**
 
@@ -165,7 +179,7 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ---
 
-## 9. Bilan
+## 10. Bilan
 
 - **Une notion maintenant claire** :
 - **Une notion encore floue** :
@@ -189,7 +203,7 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ---
 
-## 10. Liste de contrôle avant rendu
+## 11. Liste de contrôle avant rendu
 
 - [ ] `composer install`, `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
 - [ ] `composer.json` et `composer.lock` versionnés, `vendor/` ignoré
